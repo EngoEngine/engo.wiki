@@ -5,5 +5,5 @@ There are several demos available at the [demos page](https://github.com/paked/e
 
 ## Tutorials
 There are also a few tutorials available:
-* Animation (TODO)
-* Camera (TODO)
+* [Animation](https://github.com/paked/engi/wiki/Animation)
+* [Camera](https://github.com/paked/engi/wiki/Camera)
