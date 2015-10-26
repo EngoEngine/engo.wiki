@@ -61,6 +61,44 @@ engi.Cam.MoveY(-6)
 Now the `Camera` is positioned at `(54, 94)`, because we moved `4` units to the right, and `6` units up. 
 
 ### Zooming
-We can also manipulate the Z-axis:
+You may have noticed that we were talking about *units*, and not about pixels, centimeters, or any other unit of measure. This is because the length of these things changes according to our zooming level. 
+
+When you're 5 meters away from a 10 meter tall tree, the tree looks a lot bigger than when you are 500 meters away from it. The same 10 meter tall tree that's right next to it, will probably look the same size compared to the other tree, but -- like the first tree -- will be affected by the distance you're from the tree. 
+
+The same applies to `engi`. 
+
+With this in mind, we can also manipulate the Z-axis:
 * `engi.Cam.ZoomTo(zome_z_value)`,
 * `engi.Cam.Zoom(zome_z_delta_value)`.
+
+Like with the X and Y coordinates, the `ZoomTo` and `Zoom` function behave the same: 
+* `Zoom` allows you to zoom in/out just a (small) change,
+* `ZoomTo` allows you to zoom in/out to a specific zoom-level.
+
+## Helper-functions
+### Knowledge
+Sometimes you want to know the current `Camera` values, for this we have the following functions:
+* `engi.Cam.X()`
+* `engi.Cam.Y()`
+* `engi.Cam.Z()`
+
+### Easy usage
+Now you might think: that's a lot of effort to move the screen around. And you are correct; it's quite some effort. That's why we created these helper functions:
+* `engi.NewKeyboardScroller(scrollSpeed, keyUp, keyRight, keyDown, keyLeft)`
+   which allows you to move the screen around by pressing the given keys. This can be used like this:
+```go
+game.AddSystem(engi.NewKeyboardScroller(0.125, engi.W, engi.D, engi.S, engi.A))
+// You can now press the W to move up, D to move right, S to move down, and A to move to the left. 
+```
+* `engi.NewEdgeScroller(scrollSpeed, edgeMargin)`
+    which allows you to move the screen around by moving the cursor to the edges of the window. This can be used like this:
+```go
+game.AddSystem(engi.NewEdgeScroller(800, 20)) 
+// You can now keep your mouse within the outermost 20px of the window
+```
+* Zooming by using the mouse wheel can be done by adding this function to your `Game` struct:
+```go
+func (game *Game) Scroll(amount float32) {
+	engi.Cam.Zoom(-1 * amount * 0.125)
+}
+```
