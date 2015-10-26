@@ -1,0 +1,1 @@
+This tutorial will explain a bit more on how the `Camera` works, and more importantly: how you should use it. 
