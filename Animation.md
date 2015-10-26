@@ -1,0 +1,1 @@
+This page will try to explain how to use Animations. 
