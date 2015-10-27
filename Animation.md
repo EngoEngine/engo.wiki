@@ -50,7 +50,7 @@ now we need to take a look at our spritesheet and check which frames correspond 
    Cell(index int) *Region
 ```
 
-once we have that jotted down we can in setup method write:
+once we have that jotted down we can in setup method instantiate Spritesheet and AnimationAction 
 
 ```
 func (game *GameWorld) Setup() {
