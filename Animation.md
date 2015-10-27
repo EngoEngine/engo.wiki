@@ -45,7 +45,13 @@ func (game *GameWorld) Preload() {
 }
 ```
 
-then... in setup method:
+now we need to take a look at our spritesheet and check which frames correspond to our animation. Frames can be accessed using index and:
+```
+   Cell(index int) *Region
+```
+
+once we have that jotted down we can in setup method write:
+
 ```
 func (game *GameWorld) Setup() {
   spriteSheet := engi.NewSpritesheetFromFile("hero.png", 150, 150)
