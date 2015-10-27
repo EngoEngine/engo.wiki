@@ -25,9 +25,13 @@ For symmetrical textures in engi game engine, there is a class that allows us to
 Useful methods from a Spritesheet:
 ```
 NewSpritesheetFromTexture(texture *Texture, cellWidth, cellHeight int) *Spritesheet
+
 NewSpritesheetFromFile(textureName string, cellWidth, cellHeight int) *Spritesheet
+
 Cell(index int) *Region
+
 CellCount() int
+
 Cells() []*Region
 ```
 
