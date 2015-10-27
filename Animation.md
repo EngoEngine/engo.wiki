@@ -21,5 +21,20 @@ Engi supports both symmetrical spritesheets and unsymmetrical ones but handling 
 First, we need to create a spritesheet. Let's load a texture. In Preload() method we can add:
 
 ```
-engi.Files.Add("assets/hero.png")
+func (game *GameWorld) Preload() {
+  engi.Files.Add("assets/hero.png")
+}
+```
+
+then... in setup method:
+```
+func (game *GameWorld) Setup() {
+  spriteSheet := engi.NewSpritesheetFromFile("hero.png", 150, 150)
+
+  game.AddSystem(&engi.RenderSystem{})
+  game.AddSystem(&engi.AnimationSystem{})
+
+  game.AddEntity(game.CreateEntity(&engi.Point{0, 0}, spriteSheet, game.RUN_ACTION))
+}
+
 ```
