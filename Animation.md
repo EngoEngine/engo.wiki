@@ -16,9 +16,24 @@ Spritesheet can be divided into two categories:
 
 Engi supports both symmetrical spritesheets and unsymmetrical ones but handling of them in the code is slightly different.
 
+# Symmetrical spritesheet:
+```
+engi.Spritesheet
+```
+For symmetrical textures in engi game engine, there is a class that allows us to pass texture and automatically compute sprites (sub cells) out of an image file. A sprite is represented by a Region class.
+
+Useful methods from a Spritesheet:
+```
+NewSpritesheetFromTexture(texture *Texture, cellWidth, cellHeight int) *Spritesheet
+NewSpritesheetFromFile(textureName string, cellWidth, cellHeight int) *Spritesheet
+Cell(index int) *Region
+CellCount() int
+Cells() []*Region
+```
+
 # How to animate from a symmetrical spritesheet?
 
-First, we need to create a spritesheet. Let's load a texture. In Preload() method we can add:
+First, we need to create a spritesheet. Let's load a texture. We can define a Preload() method in our GameWorld:
 
 ```
 func (game *GameWorld) Preload() {
@@ -31,10 +46,13 @@ then... in setup method:
 func (game *GameWorld) Setup() {
   spriteSheet := engi.NewSpritesheetFromFile("hero.png", 150, 150)
 
+  animationAction := &engi.AnimationAction{Name: "run", Frames: []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}}
+
   game.AddSystem(&engi.RenderSystem{})
   game.AddSystem(&engi.AnimationSystem{})
 
   game.AddEntity(game.CreateEntity(&engi.Point{0, 0}, spriteSheet, game.RUN_ACTION))
 }
-
 ```
+
+
