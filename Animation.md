@@ -5,7 +5,7 @@ Consider the following image:
 
 Here we can see a number of frames, when we move those frames in one place at a certain speed we animate the character.
 
-Engi game engine supports raster and vector graphics animation.
+The `engo` game engine supports raster and vector graphics animation.
 
 # Spritesheets
 It is quite common in computer animation to see so called "Spritesheets". A spritesheet is an image that consists of one or many frames that become part of one or multiple animations.
@@ -14,13 +14,13 @@ Spritesheet can be divided into two categories:
 - symmetrical spritesheets
 - unsymmetrical spritesheets
 
-Engi supports both symmetrical spritesheets and unsymmetrical ones but handling of them in the code is slightly different.
+Engo supports both symmetrical spritesheets and unsymmetrical ones but handling of them in the code is slightly different.
 
 # Symmetrical spritesheet:
 ```go
-engi.Spritesheet
+engo.Spritesheet
 ```
-For symmetrical textures in engi game engine, there is a class that allows us to pass texture and automatically compute sprites (sub cells) out of an image file. A sprite is represented by a Region class.
+For symmetrical textures in engo game engine, there is a class that allows us to pass texture and automatically compute sprites (sub cells) out of an image file. A sprite is represented by a Region class.
 
 Useful methods from a Spritesheet:
 ```go
@@ -41,7 +41,7 @@ First, we need to create a spritesheet. Let's load a texture. We can define a Pr
 
 ```go
 func (game *GameWorld) Preload() {
-  engi.Files.Add("assets/hero.png")
+  engo.Files.Add("assets/hero.png")
 }
 ```
 
@@ -54,14 +54,14 @@ once we have that jotted down we can in setup method instantiate Spritesheet and
 
 ```go
 func (game *GameWorld) Setup() {
-  spriteSheet := engi.NewSpritesheetFromFile("hero.png", 150, 150)
+  spriteSheet := engo.NewSpritesheetFromFile("hero.png", 150, 150)
 
-  animationAction := &engi.AnimationAction{Name: "run", Frames: []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}}
+  animationAction := &engo.AnimationAction{Name: "run", Frames: []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}}
 
-  game.AddSystem(&engi.RenderSystem{})
-  game.AddSystem(&engi.AnimationSystem{})
+  game.AddSystem(&engo.RenderSystem{})
+  game.AddSystem(&engo.AnimationSystem{})
 
-  game.AddEntity(game.CreateEntity(&engi.Point{0, 0}, spriteSheet, game.RUN_ACTION))
+  game.AddEntity(game.CreateEntity(&engo.Point{0, 0}, spriteSheet, game.RUN_ACTION))
 }
 ```
 
