@@ -4,39 +4,40 @@
 package main
    
 import (
-	"github.com/paked/engi"
+	"github.com/EngoEngine/ecs"
+	"github.com/EngoEngine/engo"
 )
 
-type Game struct {
-	
-}
+type Game struct {}
 
-func (game *Game) Setup(w *engi.World) {
+func (game *Game) Setup(w *ecs.World) {
 	// This is where you define certain settings for your game, i.e.:
-    engi.SetBg(0xffffff)
+    engo.SetBg(color.White)
 	 
 	// You should also add different Systems to the World, i.e. the RenderSystem:
-	w.AddSystem(&engi.RenderSystem{})
+	w.AddSystem(&engo.RenderSystem{})
     
     // You should add Entities that require those Systems, in order for the Systems to work
-    e := engi.NewEntity([]string{"RenderSystem"})
+    e := ecs.NewEntity([]string{"RenderSystem"})
     
     // Entities consist of a number of Components, which can be read by Systems
-    e.AddComponent(&engi.SpaceComponent{engi.Point{10, 20}, 30, 40})
-    e.AddComponent(&engi.RenderComponent{})
+    e.AddComponent(&engo.SpaceComponent{engo.Point{10, 20}, 30, 40})
+    e.AddComponent(&engo.RenderComponent{})
     
     // Finally add the Entity to the World. There's no need to add them to the System separately. 
     w.AddEntity(e)
 }
 
 func main() {
-	engi.Open("Title", 800, 800, false, &Game{})
+	opts := engo.RunOptions{
+		Title:  "Hello World Demo",
+		Width:  800,
+		Height: 600,
+	}
+	engo.Run(opts, &Game{})
 }
 
 ```
-
-First we start off by declaring that it is a runnable file, then import the engi library. Inside the ```main()``` function we finish off by opening the window, the four parameters that are passed in are ```Window Title```, ```Window Width```, ```Window Height```, ```Fullscreen Mode (as a bool)``` and finally an instance of ```Game```.
-
 If you were to run this code, a white 800x800 window would appear on your screen.
 
 
@@ -46,5 +47,5 @@ If you were to run this code, a white 800x800 window would appear on your screen
 
 *TODO* Write about systems
 
-
+*TODO* Write about different run options
 
