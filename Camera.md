@@ -1,9 +1,9 @@
 This tutorial will explain a bit more on how the `Camera` works, and more importantly: how you should use it. 
 
 ## Coordinates
-Everything you do and see within `engi`, is related to coordinates. Please imagine the following line of code:
+Everything you do and see within `engo`, is related to coordinates. Please imagine the following line of code:
 ```go
-awesomeSpace := engi.SpaceComponent{engi.Point{25, 35}, 90, 100}
+awesomeSpace := engo.SpaceComponent{engo.Point{25, 35}, 90, 100}
 ```
 This effectively means: 
 
@@ -18,7 +18,7 @@ To create something that
 If we don't want to go `25` units to the right, but let's say, `400` to the left, the code simply becomes:
 
 ```go
-greatSpace := engi.SpaceComponent{engi.Point{-400, 35}, 90, 100}
+greatSpace := engo.SpaceComponent{engo.Point{-400, 35}, 90, 100}
 ```
 
 ## The Camera
@@ -29,8 +29,8 @@ The thing you'd have to remember here, is that the `Camera`, is doing some trick
 ## Usage
 ### Moving to a location
 There are several functions available for the `Camera`:
-* `engi.Cam.MoveToX(some_x_coordinate)`,
-* `engi.Cam.MoveToY(some_y_coordinate)`.
+* `engo.Cam.MoveToX(some_x_coordinate)`,
+* `engo.Cam.MoveToY(some_y_coordinate)`.
 
 If we wanted to zoom in on the `awesomeSpace` we just created in the example above, for the X-coordinate, we would have to do this:
 
@@ -38,25 +38,25 @@ If we wanted to zoom in on the `awesomeSpace` we just created in the example abo
 object_location := 25
 object_width := 90
 
-engi.Cam.MoveToX(object_location + object_width / 2)
+engo.Cam.MoveToX(object_location + object_width / 2)
 ```
 We want to move the camera to the location of the object first (`25`), and then add half (divide `2)` of the width (`90`) (so we're halfway the object) to get where we want. 
 
 For the Y-coordinate, we could do the same:
 
 ```go
-engi.Cam.MoveToY(35 + 100 / 2)
+engo.Cam.MoveToY(35 + 100 / 2)
 ```
 
 ### Moving just a bit
 What if we don't know exactly where we want to go, but know only what direction we want to take? We could use these functions for that:
-* `engi.Cam.MoveX(some_delta_x_value)`,
-* `engi.Cam.MoveY(some_delta_y_value)`.
+* `engo.Cam.MoveX(some_delta_x_value)`,
+* `engo.Cam.MoveY(some_delta_y_value)`.
 
 Let's say our `Camera` is positioned at `(50, 100)`. Now we call these functions:
 ```go
-engi.Cam.MoveX(4)
-engi.Cam.MoveY(-6)
+engo.Cam.MoveX(4)
+engo.Cam.MoveY(-6)
 ```
 Now the `Camera` is positioned at `(54, 94)`, because we moved `4` units to the right, and `6` units up. 
 
@@ -68,8 +68,8 @@ When you're 5 meters away from a 10 meter tall tree, the tree looks a lot bigger
 The same applies to `engi`. 
 
 With this in mind, we can also manipulate the Z-axis:
-* `engi.Cam.ZoomTo(zome_z_value)`,
-* `engi.Cam.Zoom(zome_z_delta_value)`.
+* `engo.Cam.ZoomTo(zome_z_value)`,
+* `engo.Cam.Zoom(zome_z_delta_value)`.
 
 Like with the X and Y coordinates, the `ZoomTo` and `Zoom` function behave the same: 
 * `Zoom` allows you to zoom in/out just a (small) change,
@@ -78,27 +78,27 @@ Like with the X and Y coordinates, the `ZoomTo` and `Zoom` function behave the s
 ## Helper-functions
 ### Knowledge
 Sometimes you want to know the current `Camera` values, for this we have the following functions:
-* `engi.Cam.X()`
-* `engi.Cam.Y()`
-* `engi.Cam.Z()`
+* `engo.Cam.X()`
+* `engo.Cam.Y()`
+* `engo.Cam.Z()`
 
 ### Easy usage
 Now you might think: that's a lot of effort to move the screen around. And you are correct; it's quite some effort. That's why we created these helper functions:
-* `engi.NewKeyboardScroller(scrollSpeed, keyUp, keyRight, keyDown, keyLeft)`
+* `engo.NewKeyboardScroller(scrollSpeed, keyUp, keyRight, keyDown, keyLeft)`
    which allows you to move the screen around by pressing the given keys. This can be used like this:
 ```go
-game.AddSystem(engi.NewKeyboardScroller(0.125, engi.W, engi.D, engi.S, engi.A))
+game.AddSystem(engo.NewKeyboardScroller(0.125, engo.W, engo.D, engo.S, engo.A))
 // You can now press the W to move up, D to move right, S to move down, and A to move to the left. 
 ```
-* `engi.NewEdgeScroller(scrollSpeed, edgeMargin)`
+* `engo.NewEdgeScroller(scrollSpeed, edgeMargin)`
     which allows you to move the screen around by moving the cursor to the edges of the window. This can be used like this:
 ```go
-game.AddSystem(engi.NewEdgeScroller(800, 20)) 
+game.AddSystem(engo.NewEdgeScroller(800, 20)) 
 // You can now keep your mouse within the outermost 20px of the window
 ```
 * Zooming by using the mouse wheel can be done by adding this function to your `Game` struct:
 ```go
 func (game *Game) Scroll(amount float32) {
-	engi.Cam.Zoom(-1 * amount * 0.125)
+	engo.Cam.Zoom(-1 * amount * 0.125)
 }
 ```
