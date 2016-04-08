@@ -4,8 +4,8 @@
 package main
    
 import (
-	"github.com/EngoEngine/ecs"
-	"github.com/EngoEngine/engo"
+	"github.com/engoengine/ecs"
+	"github.com/engonengine/engo"
 )
 
 type Game struct {}
