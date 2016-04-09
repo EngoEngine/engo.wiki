@@ -4,15 +4,21 @@
 package main
    
 import (
+        "image/color"
+
 	"github.com/engoengine/ecs"
 	"github.com/engoengine/engo"
 )
 
 type Game struct {}
+func (*Game) Preload()      {}
+func (*Game) Show()         {}
+func (*Game) Hide()         {}
+func (*Game) Type() string  { return "MyTestGame" }
 
 func (game *Game) Setup(w *ecs.World) {
 	// This is where you define certain settings for your game, i.e.:
-    engo.SetBg(color.White)
+    engo.SetBackground(color.White)
 	 
 	// You should also add different Systems to the World, i.e. the RenderSystem:
 	w.AddSystem(&engo.RenderSystem{})
