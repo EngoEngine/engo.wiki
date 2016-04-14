@@ -4,8 +4,7 @@
 package main
    
 import (
-        "image/color"
-
+    "image/color"
 	"engo.io/ecs"
 	"engo.io/engo"
 )
