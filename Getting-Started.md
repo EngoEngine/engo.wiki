@@ -6,14 +6,15 @@ package main
 import (
         "image/color"
 
-	"github.com/engoengine/ecs"
-	"github.com/engoengine/engo"
+	"engo.io/ecs"
+	"engo.io/engo"
 )
 
 type Game struct {}
 func (*Game) Preload()      {}
 func (*Game) Show()         {}
 func (*Game) Hide()         {}
+func (*Game) Exit()         {}
 func (*Game) Type() string  { return "MyTestGame" }
 
 func (game *Game) Setup(w *ecs.World) {
